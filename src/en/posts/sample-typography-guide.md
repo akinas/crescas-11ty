@@ -12,7 +12,6 @@ tags:
   - Typography
 translationKey: "sample-typography-guide"
 dropcap: true
-draft: true
 ---
 
 ::: lead

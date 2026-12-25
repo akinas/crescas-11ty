@@ -10,21 +10,21 @@ pagination:
 {% if taxArchive %}
 {% set isHe = (taxArchive.lang == 'he') %}
 <div class="blog-archive">
-  <header class="page-header blog-archive-header">
+  <header class="blog-archive-header">
     <div class="container">
       <div class="blog-archive-header-inner">
-        <div class="post-eyebrow-bar" style="margin-bottom:0.85rem;">
+        <div class="post-breadcrumb">
           <a href="{{ taxArchive.indexUrl }}" class="post-back-link">
-            <span class="post-back-arrow" aria-hidden="true">{{ '→' if isHe else '←' }}</span>
+            <span aria-hidden="true">{{ '→' if isHe else '←' }}</span>
             <span>{{ 'כל הרשימות' if isHe else 'All Notes' }}</span>
           </a>
-          <span class="post-eyebrow-sep" aria-hidden="true">/</span>
+          <span class="post-breadcrumb-sep" aria-hidden="true">/</span>
           <span class="post-taxonomy-kind">{{ 'תגית' if isHe else 'Tag' }}</span>
         </div>
 
         <div class="blog-archive-title-row">
           <h1><span class="tax-heading-hash" aria-hidden="true">#</span>{{ taxArchive.name }}</h1>
-          <span class="blog-count-badge">
+          <span class="blog-count">
             {% if isHe %}
               {{ 'רשימה אחת' if taxArchive.count == 1 else (taxArchive.count ~ ' רשימות') }}
             {% else %}
@@ -37,13 +37,13 @@ pagination:
           <nav class="blog-taxonomy-bar" aria-label="{{ 'תגיות' if isHe else 'Tags' }}">
             <div class="blog-tax-row">
               <div class="blog-tax-list">
-                <a href="{{ taxArchive.indexUrl }}" class="tax-pill tax-pill--tag tax-pill--sm">
+                <a href="{{ taxArchive.indexUrl }}" class="tax-link">
                   <span>{{ 'כל הרשימות' if isHe else 'All Notes' }}</span>
                 </a>
                 {% for tag in taxArchive.allTags %}
-                  <a href="{{ tag.url }}" class="tax-pill tax-pill--tag tax-pill--sm {{ 'is-active' if tag.slug == taxArchive.slug }}" {% if tag.slug == taxArchive.slug %}aria-current="page"{% endif %}>
+                  <a href="{{ tag.url }}" class="tax-link tax-link--tag {{ 'is-active' if tag.slug == taxArchive.slug }}" {% if tag.slug == taxArchive.slug %}aria-current="page"{% endif %}>
                     <span class="tax-hash" aria-hidden="true">#</span><span>{{ tag.name }}</span>
-                    <span class="tax-count">{{ tag.count }}</span>
+                    <span class="tax-count">({{ tag.count }})</span>
                   </a>
                 {% endfor %}
               </div>
@@ -54,7 +54,7 @@ pagination:
     </div>
   </header>
 
-  <div class="container page-body">
+  <div class="container blog-archive-body">
     <div class="post-list">
       {% for post in taxArchive.posts %}
         {% include "post-card.njk" %}

@@ -15,16 +15,16 @@ isCustomLayout: true
   <header class="post-header">
     <div class="container">
       <div class="post-header-inner">
-        <div class="post-eyebrow-bar">
+        <div class="post-breadcrumb">
           <a href="{{ blogIndexUrl }}" class="post-back-link">
-            <span class="post-back-arrow" aria-hidden="true">{{ '→' if isHe else '←' }}</span>
+            <span aria-hidden="true">{{ '→' if isHe else '←' }}</span>
             <span>{{ 'כל הרשימות' if isHe else 'All Notes' }}</span>
           </a>
           {% if postCats.length > 0 %}
-            <span class="post-eyebrow-sep" aria-hidden="true">/</span>
+            <span class="post-breadcrumb-sep" aria-hidden="true">/</span>
             <div class="post-header-categories" aria-label="{{ 'קטגוריות' if isHe else 'Categories' }}">
               {% for cat in postCats %}
-                <a href="{{ cat.url }}" class="post-category-eyebrow" itemprop="articleSection">{{ cat.name }}</a>{% if not loop.last %}<span class="post-cat-dot" aria-hidden="true">·</span>{% endif %}
+                <a href="{{ cat.url }}" class="post-breadcrumb-cat" itemprop="articleSection">{{ cat.name }}</a>{% if not loop.last %}<span class="post-cat-dot" aria-hidden="true">·</span>{% endif %}
               {% endfor %}
             </div>
           {% endif %}
@@ -35,10 +35,6 @@ isCustomLayout: true
         {% if postBlurb %}
           <p class="post-blurb" itemprop="description">{{ postBlurb | markdownInline | safe }}</p>
         {% endif %}
-
-        <div class="post-header-rule" aria-hidden="true">
-          <span class="post-ornament">❖</span>
-        </div>
 
         <div class="post-meta">
           {% if author %}
@@ -81,22 +77,20 @@ isCustomLayout: true
       </figure>
     {% endif %}
 
-    <div class="post-prose{{ ' has-dropcap' if dropcap else '' }} reveal is-in" itemprop="articleBody">
+    <div class="post-prose{{ ' has-dropcap' if dropcap else '' }}" itemprop="articleBody">
       {{ content | safe }}
     </div>
 
     <!-- Article Colophon & Taxonomies Footer -->
     <footer class="post-footer">
-      <div class="post-fleuron" aria-hidden="true">❖ ❖ ❖</div>
-
       {% if postCats.length > 0 or postTagList.length > 0 %}
         <div class="post-taxonomies">
           {% if postCats.length > 0 %}
             <div class="post-tax-group">
-              <span class="post-tax-label">{{ 'קטגוריות:' if isHe else 'Categories:' }}</span>
-              <div class="post-tax-pills">
+              <span class="post-tax-label">{{ 'קטגוריות' if isHe else 'Categories' }}</span>
+              <div class="post-tax-links">
                 {% for cat in postCats %}
-                  <a href="{{ cat.url }}" class="tax-pill tax-pill--category">{{ cat.name }}</a>
+                  <a href="{{ cat.url }}" class="tax-link tax-link--light">{{ cat.name }}</a>
                 {% endfor %}
               </div>
             </div>
@@ -104,10 +98,10 @@ isCustomLayout: true
 
           {% if postTagList.length > 0 %}
             <div class="post-tax-group">
-              <span class="post-tax-label">{{ 'תגיות:' if isHe else 'Tags:' }}</span>
-              <div class="post-tax-pills">
+              <span class="post-tax-label">{{ 'תגיות' if isHe else 'Tags' }}</span>
+              <div class="post-tax-links">
                 {% for tag in postTagList %}
-                  <a href="{{ tag.url }}" class="tax-pill tax-pill--tag" itemprop="keywords"><span class="tax-hash" aria-hidden="true">#</span>{{ tag.name }}</a>
+                  <a href="{{ tag.url }}" class="tax-link tax-link--light" itemprop="keywords"><span class="tax-hash" aria-hidden="true">#</span>{{ tag.name }}</a>
                 {% endfor %}
               </div>
             </div>
@@ -118,16 +112,16 @@ isCustomLayout: true
       {% if adj.newer or adj.older %}
         <nav class="post-adjacent-nav" aria-label="{{ 'ניווט בין רשימות' if isHe else 'Post navigation' }}">
           {% if adj.newer %}
-            <a href="{{ adj.newer.url }}" class="post-adj-card post-adj-card--newer">
+            <a href="{{ adj.newer.url }}" class="post-adj-link post-adj-link--newer">
               <span class="post-adj-label">{{ '→ הרשימה הבאה' if isHe else '← Newer Note' }}</span>
               <span class="post-adj-title">{{ adj.newer.data.title }}</span>
             </a>
           {% else %}
-            <div class="post-adj-spacer" aria-hidden="true"></div>
+            <div aria-hidden="true"></div>
           {% endif %}
 
           {% if adj.older %}
-            <a href="{{ adj.older.url }}" class="post-adj-card post-adj-card--older">
+            <a href="{{ adj.older.url }}" class="post-adj-link post-adj-link--older">
               <span class="post-adj-label">{{ 'הרשימה הקודמת ←' if isHe else 'Older Note →' }}</span>
               <span class="post-adj-title">{{ adj.older.data.title }}</span>
             </a>
