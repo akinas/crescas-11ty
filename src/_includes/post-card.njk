@@ -1,0 +1,42 @@
+{% set cardIsHe = (post.data.lang == 'he') %}
+{% set cardCats = post.data | postCategories %}
+{% set cardBlurb = post.data.blurb or post.data.subtitle or post.data.description %}
+
+<article class="post-entry">
+  <div class="post-entry-aside">
+    {% if post.date %}
+      <time class="post-entry-date" datetime="{{ post.date | isoDate }}">
+        {{ post.date | formatPostDate(post.data.lang) }}
+      </time>
+    {% endif %}
+    {% if post.data.hebrewDate %}
+      <span class="post-entry-hebdate">{{ post.data.hebrewDate }}</span>
+    {% endif %}
+    <span class="post-entry-reading">{{ post.templateContent | readingTime(post.data.lang) }}</span>
+  </div>
+
+  <div class="post-entry-main">
+    <h2 class="post-entry-title">
+      <a href="{{ post.url }}">{{ post.data.title }}</a>
+    </h2>
+
+    {% if cardBlurb %}
+      <p class="post-entry-blurb">{{ cardBlurb | markdownInline | safe }}</p>
+    {% endif %}
+
+    <div class="post-entry-footer">
+      <a href="{{ post.url }}" class="post-entry-readmore">
+        <span>{{ 'קריאת הרשימה' if cardIsHe else 'Read note' }}</span>
+        <span aria-hidden="true">{{ '←' if cardIsHe else '→' }}</span>
+      </a>
+
+      {% if cardCats.length > 0 %}
+        <div class="post-entry-cats" aria-label="{{ 'קטגוריות' if cardIsHe else 'Categories' }}">
+          {% for cat in cardCats %}
+            <a href="{{ cat.url }}" class="post-entry-cat">{{ cat.name }}</a>{% if not loop.last %}<span class="tax-sep" aria-hidden="true">/</span>{% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</article>
